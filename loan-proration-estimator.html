@@ -1,0 +1,429 @@
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+html body #rmc-loan-calculator,
+html body #rmc-loan-calculator *,
+html body #rmc-loan-calculator *::before,
+html body #rmc-loan-calculator *::after{box-sizing:border-box!important;}
+
+html body #rmc-loan-calculator{
+  font-family:'Montserrat',sans-serif!important;
+  max-width:1000px!important;
+  margin:0 auto!important;
+  color:#111111!important;
+  line-height:1.6!important;
+  background:#ffffff!important;
+}
+
+html body #rmc-loan-calculator h1{
+  font-family:'Butler','Georgia',serif!important;
+  font-size:2.2rem!important;
+  color:#0E572D!important;
+  margin-bottom:10px!important;
+  border-bottom:3px solid #BFB290!important;
+  padding-bottom:15px!important;
+}
+
+html body #rmc-loan-calculator h2{
+  font-family:'Butler','Georgia',serif!important;
+  font-size:1.5rem!important;
+  color:#0E572D!important;
+  margin:0 0 15px 0!important;
+}
+
+html body #rmc-loan-calculator .rmc-muted{
+  color:#BFB290!important;
+  font-size:0.95rem!important;
+  font-family:'Montserrat',sans-serif!important;
+}
+
+html body #rmc-loan-calculator .rmc-pill{
+  background:#E4E3DF!important;
+  border:1px solid #BFB290!important;
+  border-radius:20px!important;
+  padding:4px 12px!important;
+  font-size:0.85rem!important;
+  font-weight:600!important;
+  color:#111111!important;
+  font-family:'Montserrat',sans-serif!important;
+}
+
+html body #rmc-loan-calculator .rmc-card{
+  background:#ffffff!important;
+  border:1px solid #E4E3DF!important;
+  border-top:5px solid #0E572D!important;
+  border-radius:4px!important;
+  padding:30px!important;
+  margin:25px 0!important;
+  box-shadow:0 4px 15px rgba(14,87,45,0.06)!important;
+}
+
+html body #rmc-loan-calculator .rmc-row{display:flex!important;flex-wrap:wrap!important;gap:25px!important;}
+html body #rmc-loan-calculator .rmc-col{flex:1!important;min-width:300px!important;}
+html body #rmc-loan-calculator .rmc-hr{height:1px!important;background:#E4E3DF!important;margin:20px 0!important;border:none!important;}
+html body #rmc-loan-calculator .rmc-hide{display:none!important;}
+
+html body #rmc-loan-calculator .rmc-form-group{margin-bottom:18px!important;}
+
+html body #rmc-loan-calculator .rmc-form-group label{
+  display:block!important;
+  font-weight:700!important;
+  margin-bottom:6px!important;
+  color:#111111!important;
+  font-size:11px!important;
+  text-transform:uppercase!important;
+  letter-spacing:.07em!important;
+  font-family:'Montserrat',sans-serif!important;
+}
+
+html body #rmc-loan-calculator .rmc-form-group input,
+html body #rmc-loan-calculator .rmc-form-group select{
+  width:100%!important;
+  padding:11px 13px!important;
+  border:1.5px solid #E4E3DF!important;
+  border-radius:3px!important;
+  font-family:'Montserrat',sans-serif!important;
+  font-size:14px!important;
+  color:#111111!important;
+  background:#ffffff!important;
+  transition:border-color 0.2s!important;
+  box-shadow:none!important;
+  -webkit-appearance:none!important;
+  appearance:none!important;
+}
+
+html body #rmc-loan-calculator .rmc-form-group input:focus,
+html body #rmc-loan-calculator .rmc-form-group select:focus{
+  outline:none!important;
+  border-color:#0E572D!important;
+  box-shadow:0 0 0 3px rgba(14,87,45,0.12)!important;
+  background:#ffffff!important;
+}
+
+html body #rmc-loan-calculator .rmc-form-group input.readonly{
+  background:#E4E3DF!important;
+  border-color:#E4E3DF!important;
+  color:#BFB290!important;
+}
+
+html body #rmc-loan-calculator small.rmc-muted{
+  color:#BFB290!important;
+  font-size:11px!important;
+  display:block!important;
+  margin-top:4px!important;
+  font-family:'Montserrat',sans-serif!important;
+}
+
+html body #rmc-loan-calculator .rmc-btn{
+  background:#0E572D!important;
+  color:#ffffff!important;
+  border:none!important;
+  border-radius:3px!important;
+  padding:13px 28px!important;
+  font-weight:700!important;
+  font-size:13px!important;
+  cursor:pointer!important;
+  margin-top:15px!important;
+  transition:background 0.2s!important;
+  text-transform:uppercase!important;
+  letter-spacing:.06em!important;
+  font-family:'Montserrat',sans-serif!important;
+  box-shadow:none!important;
+  display:inline-block!important;
+}
+
+html body #rmc-loan-calculator .rmc-btn:hover{
+  background:#0a4523!important;
+  transform:translateY(-1px)!important;
+  box-shadow:0 4px 10px rgba(14,87,45,0.2)!important;
+}
+
+html body #rmc-loan-calculator .rmc-btn-gold{
+  background:#BFB290!important;
+  color:#111111!important;
+}
+
+html body #rmc-loan-calculator .rmc-btn-gold:hover{
+  background:#a89e7a!important;
+}
+
+html body #rmc-loan-calculator .rmc-out{
+  background:#f9f9f8!important;
+  border:2px dashed #BFB290!important;
+  border-radius:3px!important;
+  padding:20px!important;
+  margin-top:25px!important;
+  font-size:14px!important;
+  font-family:'Montserrat',sans-serif!important;
+  color:#111111!important;
+}
+
+html body #rmc-loan-calculator .rmc-out div{margin-bottom:8px!important;}
+
+html body #rmc-loan-calculator .rmc-k{
+  font-weight:700!important;
+  color:#0E572D!important;
+  font-family:'Montserrat',sans-serif!important;
+}
+
+html body #rmc-loan-calculator .rmc-warn{
+  color:#b03a2e!important;
+  font-weight:700!important;
+  font-size:12px!important;
+  margin-top:15px!important;
+  background:#fef2f2!important;
+  padding:10px!important;
+  border-left:4px solid #b03a2e!important;
+  border-radius:3px!important;
+  font-family:'Montserrat',sans-serif!important;
+}
+
+@media(max-width:640px){
+  html body #rmc-loan-calculator .rmc-col{min-width:100%!important;}
+}
+</style>
+
+<div id="rmc-loan-calculator">
+
+  <h1>Student Financial Planning Calculator</h1>
+  <p class="rmc-muted">
+    Use this tool to estimate your <span class="rmc-pill">Graduation Timing</span> and calculate your <span class="rmc-pill">Prorated Annual Federal Loan Limit</span> if you plan to enroll less than full-time.
+  </p>
+
+  <div class="rmc-card">
+    <h2>1) Enrollment &amp; Graduation Estimate</h2>
+    <div class="rmc-row">
+
+      <div class="rmc-col">
+        <div class="rmc-form-group">
+          <label for="rmc-program">Program Level</label>
+          <select id="rmc-program" onchange="rmcSyncProgram()">
+            <option value="associate">Associate (60 credits) — Undergraduate</option>
+            <option value="bachelor" selected>Bachelor (120 credits) — Undergraduate</option>
+            <option value="graduate">Graduate Program</option>
+          </select>
+        </div>
+
+        <div id="rmc-reqWrap" class="rmc-form-group rmc-hide">
+          <label for="rmc-req">Total Credits Required for Program</label>
+          <input id="rmc-req" type="number" min="1" step="1" value="120" />
+        </div>
+
+        <div class="rmc-form-group">
+          <label for="rmc-earned">Credits Already Earned</label>
+          <input id="rmc-earned" type="number" min="0" step="0.5" value="0" />
+        </div>
+
+        <div id="rmc-depWrap" class="rmc-form-group">
+          <label for="rmc-dependencyTop">Dependency Status</label>
+          <select id="rmc-dependencyTop" onchange="rmcSyncUndergradLimits()">
+            <option value="dependent" selected>Dependent Student</option>
+            <option value="independent">Independent Student</option>
+          </select>
+          <small class="rmc-muted">Required to determine undergraduate Direct Loan limits.</small>
+        </div>
+      </div>
+
+      <div class="rmc-col">
+        <div class="rmc-form-group">
+          <label for="rmc-term1">Fall Term Credits</label>
+          <input id="rmc-term1" type="number" min="0" step="0.5" value="12" />
+        </div>
+
+        <div class="rmc-form-group">
+          <label for="rmc-term2">Spring Term Credits</label>
+          <input id="rmc-term2" type="number" min="0" step="0.5" value="12" />
+          <small class="rmc-muted" style="color:#0E572D!important;font-weight:600!important;">*Auto-fills to match Fall unless manually changed.</small>
+        </div>
+
+        <div class="rmc-hr"></div>
+
+        <div class="rmc-form-group">
+          <label for="rmc-fullTimeCreditsTop">Full-Time Definition (Credits per term)</label>
+          <input id="rmc-fullTimeCreditsTop" type="number" min="1" step="0.5" value="12" />
+          <small class="rmc-muted">Undergraduate = 12; Graduate = 9.</small>
+        </div>
+
+        <div class="rmc-form-group rmc-hide">
+          <input id="rmc-startYear" type="number" value="2026" />
+        </div>
+      </div>
+    </div>
+
+    <button class="rmc-btn" onclick="rmcCalcGrad(); rmcCalcLoan();">Calculate Graduation Estimate</button>
+    <div id="rmc-gradOut" class="rmc-out"></div>
+  </div>
+
+  <div class="rmc-card">
+    <h2>2) Federal Direct Loan Eligibility Proration</h2>
+    <p class="rmc-muted">This section uses your selected credits above to calculate your maximum allowed federal loans when attending less than full-time.</p>
+
+    <div class="rmc-row">
+      <div class="rmc-col" id="rmc-ugBlock">
+        <div class="rmc-form-group">
+          <label for="rmc-yearInSchool">Year in School (Grade Level)</label>
+          <select id="rmc-yearInSchool" onchange="rmcSyncUndergradLimits()">
+            <option value="1" selected>1st Year (Freshman)</option>
+            <option value="2">2nd Year (Sophomore)</option>
+            <option value="3">3rd Year (Junior)</option>
+            <option value="4">4th Year (Senior)</option>
+          </select>
+        </div>
+        <div class="rmc-form-group">
+          <label for="rmc-annualSub">Standard Annual Subsidized Limit ($)</label>
+          <input id="rmc-annualSub" type="number" min="0" step="1" value="3500" class="readonly" readonly />
+        </div>
+        <div class="rmc-form-group">
+          <label for="rmc-annualUnsub">Standard Annual Unsubsidized Limit ($)</label>
+          <input id="rmc-annualUnsub" type="number" min="0" step="1" value="2000" class="readonly" readonly />
+        </div>
+      </div>
+
+      <div class="rmc-col rmc-hide" id="rmc-gradBlock">
+        <div class="rmc-form-group">
+          <label for="rmc-gradAnnualUnsub">Graduate Annual Unsubsidized Limit ($)</label>
+          <input id="rmc-gradAnnualUnsub" type="number" min="0" step="1" value="20500" class="readonly" readonly />
+        </div>
+        <div class="rmc-form-group">
+          <label for="rmc-gradAnnualSub">Graduate Annual Subsidized Limit ($)</label>
+          <input id="rmc-gradAnnualSub" type="number" min="0" step="1" value="0" class="readonly" readonly />
+        </div>
+      </div>
+
+      <div class="rmc-col">
+        <div class="rmc-form-group">
+          <label>Fall Credits (from above)</label>
+          <input id="rmc-term1_ro" class="readonly" type="number" readonly value="12" />
+        </div>
+        <div class="rmc-form-group">
+          <label>Spring Credits (from above)</label>
+          <input id="rmc-term2_ro" class="readonly" type="number" readonly value="12" />
+        </div>
+        <div class="rmc-form-group rmc-hide">
+          <input id="rmc-ft_ro" type="number" value="12" />
+          <input id="rmc-dep_ro" type="text" value="Dependent" />
+          <select id="rmc-roundPct"><option value="yes" selected>Yes</option></select>
+        </div>
+      </div>
+    </div>
+
+    <button class="rmc-btn rmc-btn-gold" onclick="rmcCalcLoan()">Calculate Loan Proration</button>
+    <div id="rmc-loanOut" class="rmc-out"></div>
+  </div>
+
+</div>
+
+<script>
+const RMC_UG_LIMITS={
+  dependent:{1:{sub:3500,unsub:2000},2:{sub:4500,unsub:2000},3:{sub:5500,unsub:2000},4:{sub:5500,unsub:2000}},
+  independent:{1:{sub:3500,unsub:6000},2:{sub:4500,unsub:6000},3:{sub:5500,unsub:7000},4:{sub:5500,unsub:7000}}
+};
+const rmcGet=id=>document.getElementById(id);
+const rmcNum=id=>{const v=parseFloat(rmcGet(id).value);return Number.isFinite(v)?v:0;};
+const rmcFmt=n=>n.toLocaleString(undefined,{maximumFractionDigits:2});
+const rmcMoney=n=>n.toLocaleString(undefined,{style:'currency',currency:'USD',maximumFractionDigits:0});
+function rmcShow(el,on){if(on)el.classList.remove('rmc-hide');else el.classList.add('rmc-hide');}
+
+let rmcLastProgram=null,rmcLastAutoFT=null;
+
+function rmcApplyFullTimeDefault(){
+  const p=rmcGet('rmc-program').value;
+  const defaultFT=(p==='graduate')?9:12;
+  const currentFT=rmcNum('rmc-fullTimeCreditsTop');
+  if(rmcLastProgram!==p||rmcLastAutoFT===null||Math.abs(currentFT-rmcLastAutoFT)<1e-9){
+    rmcGet('rmc-fullTimeCreditsTop').value=defaultFT;rmcLastAutoFT=defaultFT;
+  }
+  rmcLastProgram=p;
+}
+
+function rmcSyncProgram(){
+  const p=rmcGet('rmc-program').value;
+  if(p==='associate'){rmcGet('rmc-req').value=60;rmcShow(rmcGet('rmc-reqWrap'),false);rmcShow(rmcGet('rmc-depWrap'),true);}
+  else if(p==='bachelor'){rmcGet('rmc-req').value=120;rmcShow(rmcGet('rmc-reqWrap'),false);rmcShow(rmcGet('rmc-depWrap'),true);}
+  else if(p==='graduate'){
+    rmcShow(rmcGet('rmc-reqWrap'),true);rmcShow(rmcGet('rmc-depWrap'),false);
+    if(!rmcNum('rmc-req')||rmcNum('rmc-req')===60||rmcNum('rmc-req')===120)rmcGet('rmc-req').value=30;
+  }
+  rmcApplyFullTimeDefault();
+  const isGrad=(p==='graduate');
+  rmcShow(rmcGet('rmc-gradBlock'),isGrad);
+  rmcShow(rmcGet('rmc-ugBlock'),!isGrad);
+  if(!isGrad)rmcSyncUndergradLimits();
+  rmcPassDownInputs();rmcCalcGrad();rmcCalcLoan();
+}
+
+function rmcSyncUndergradLimits(){
+  const dep=rmcGet('rmc-dependencyTop').value;
+  const y=parseInt(rmcGet('rmc-yearInSchool').value,10);
+  const lim=RMC_UG_LIMITS[dep][y]||RMC_UG_LIMITS[dep][3];
+  rmcGet('rmc-annualSub').value=lim.sub;
+  rmcGet('rmc-annualUnsub').value=lim.unsub;
+  rmcPassDownInputs();rmcCalcLoan();
+}
+
+function rmcPassDownInputs(){
+  rmcGet('rmc-term1_ro').value=rmcNum('rmc-term1');
+  rmcGet('rmc-term2_ro').value=rmcNum('rmc-term2');
+  rmcGet('rmc-ft_ro').value=Math.max(1e-9,rmcNum('rmc-fullTimeCreditsTop'));
+}
+
+let springTouched=false;
+rmcGet('rmc-term2').addEventListener('input',()=>{springTouched=true;});
+rmcGet('rmc-term1').addEventListener('input',(e)=>{
+  if(!springTouched){rmcGet('rmc-term2').value=e.target.value;rmcPassDownInputs();rmcCalcGrad();rmcCalcLoan();}
+});
+
+function rmcCalcGrad(){
+  const req=Math.max(0,rmcNum('rmc-req'));
+  const earned=rmcNum('rmc-earned');
+  const t1=rmcNum('rmc-term1'),t2=rmcNum('rmc-term2');
+  const perYear=t1+t2;
+  const afterYear=earned+perYear;
+  const pctAfterYear=req>0?Math.min(100,(afterYear/req)*100):0;
+  const disclaimer=!springTouched?`<div class="rmc-warn">Note: This calculation assumes you will enroll in the exact same number of credits for the Spring term as you entered for the Fall term.</div>`:``;
+  rmcGet('rmc-gradOut').innerHTML=`
+    <div><span class="rmc-k">Planned credits this academic year:</span> ${rmcFmt(perYear)} (Fall: ${rmcFmt(t1)} + Spring: ${rmcFmt(t2)})</div>
+    <div><span class="rmc-k">Estimated Credits after Spring Term:</span> ${rmcFmt(afterYear)} of ${rmcFmt(req)} required (${rmcFmt(pctAfterYear)}%)</div>
+    ${disclaimer}`;
+}
+
+function rmcProrate(annual,pct){return annual*Math.min(1,Math.max(0,pct/100));}
+
+function rmcCalcLoan(){
+  const t1=rmcNum('rmc-term1'),t2=rmcNum('rmc-term2');
+  const ft=Math.max(1e-9,rmcNum('rmc-fullTimeCreditsTop'));
+  const fullYear=ft*2;
+  const pctYear=Math.round(((t1+t2)/fullYear)*100);
+  const isGrad=(rmcGet('rmc-program').value==='graduate');
+  const subAnnual=isGrad?rmcNum('rmc-gradAnnualSub'):rmcNum('rmc-annualSub');
+  const unsubAnnual=isGrad?rmcNum('rmc-gradAnnualUnsub'):rmcNum('rmc-annualUnsub');
+  const totalAnnual=subAnnual+unsubAnnual;
+  const subYearMax=rmcProrate(subAnnual,pctYear);
+  const unsubYearMax=rmcProrate(unsubAnnual,pctYear);
+  const totalYearMax=subYearMax+unsubYearMax;
+  const disclaimer=!springTouched?`<div class="rmc-warn">Note: Your limits below assume identical enrollment in the Spring term. If your Spring credits change, your annual limits will change.</div>`:``;
+  rmcGet('rmc-loanOut').innerHTML=`
+    <div><span class="rmc-k">Annual Enrollment Intensity:</span> ${rmcFmt(pctYear)}%</div>
+    <div><span class="rmc-k">Standard Annual Limit (Full-Time):</span> ${rmcMoney(totalAnnual)}</div>
+    <div class="rmc-hr"></div>
+    <div><span class="rmc-k">Your Prorated Annual Eligibility (Maximum):</span></div>
+    <div>&bull; Subsidized Limit: ${rmcMoney(subYearMax)}</div>
+    <div>&bull; Unsubsidized Limit: ${rmcMoney(unsubYearMax)}</div>
+    <div><span class="rmc-k">&bull; Total Prorated Limit:</span> <span style="font-size:1.2rem;color:#0E572D;font-weight:700;font-family:'Butler','Georgia',serif;">${rmcMoney(totalYearMax)}</span></div>
+    ${disclaimer}
+    <small class="rmc-muted" style="display:block;margin-top:15px;">*Important: This is an estimate for planning purposes only. Subsidized eligibility also depends on your financial need. Please confirm actual eligibility with the RMC Financial Aid Office upon completing your Loan Request Form.</small>`;
+}
+
+['rmc-term1','rmc-term2','rmc-earned','rmc-req','rmc-fullTimeCreditsTop'].forEach(id=>{
+  document.addEventListener('input',(e)=>{
+    if(e.target&&e.target.id===id){rmcPassDownInputs();rmcCalcGrad();rmcCalcLoan();}
+  });
+});
+
+function rmcInit(){
+  rmcApplyFullTimeDefault();rmcSyncProgram();rmcSyncUndergradLimits();
+  rmcPassDownInputs();rmcCalcGrad();rmcCalcLoan();
+}
+document.addEventListener('DOMContentLoaded',rmcInit);
+if(document.readyState==='complete'||document.readyState==='interactive'){setTimeout(rmcInit,1);}
+</script>
